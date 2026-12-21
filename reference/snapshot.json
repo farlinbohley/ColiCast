@@ -1,0 +1,18 @@
+{
+  "build": "5a852e1aa446",
+  "inputs": {
+    "prototype/packed.json": "a360edcdd0ecf6bf644e400075a3e836300d559740b78fd6dedc0bd84f28665d",
+    "pilot/merge.js": "2b692b1b4d06fd6af16a2338a4a7fe79725c9a6d6ef0e7731c83371e2ae00b7c",
+    "data/agency_past.csv": "9fa0e67bb7b6c5096329c12939f34dfc387c6ad841bc016de068d90271d61ed4",
+    "data/agency_test.csv": "5a1dba7ac05bbfc4448506a590ec7e3ee2455e020eb65d0291f68d7b6afb58f4"
+  },
+  "files": {
+    "reference/full_dry.json": "90ddb1f77686f25d63c8fabc1af820d70bbd2c67c44cdc74769f258988dff2ab",
+    "reference/merge.js": "2b692b1b4d06fd6af16a2338a4a7fe79725c9a6d6ef0e7731c83371e2ae00b7c",
+    "reference/basins.json": "8ce4036804d0e4eb101abff9837914cc2c8937880bff975d17fad7dd6300e2ec",
+    "examples/AZ.csv": "fe430a3153df706b869af07d1b121aec25f94e8466a80ba26acec6c19fe73f17",
+    "examples/FL.csv": "cfeed6d6cf83fbbf4956158d149006e9914b9cd2956ef611168c310d2bbe4792",
+    "examples/IN.csv": "89968cef0d6569a6c1e0b81d708ff1e749159b1835db8cd42c8ca339b347b46f",
+    "examples/MN.csv": "99dd1a59a275da2ad6c7df76d8ae3ee8bdc0ac5d71d3fcef2cef0a1c00e4947f"
+  }
+}

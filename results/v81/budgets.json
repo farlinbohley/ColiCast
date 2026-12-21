@@ -1,0 +1,1214 @@
+{
+  "type": "label-sensitivity",
+  "profile": "v81",
+  "rows": [
+    {
+      "limit": 20,
+      "training": 80,
+      "totals": {
+        "base": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 209,
+          "missed": 357,
+          "falseAlerts": 291,
+          "brier": 0.2523936303897614
+        },
+        "local": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 215,
+          "missed": 351,
+          "falseAlerts": 285,
+          "brier": 0.24093029911228986
+        },
+        "shared": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 212,
+          "missed": 354,
+          "falseAlerts": 288,
+          "brier": 0.2393656469731197
+        },
+        "baseSite": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 213,
+          "missed": 353,
+          "falseAlerts": 287,
+          "brier": 0.2448163847921235
+        },
+        "localSite": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 216,
+          "missed": 350,
+          "falseAlerts": 284,
+          "brier": 0.24002220467253962
+        },
+        "personal": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 218,
+          "missed": 348,
+          "falseAlerts": 282,
+          "brier": 0.23516038400474992
+        }
+      },
+      "teams": [
+        {
+          "member": "AZ",
+          "returning": 73,
+          "metrics": {
+            "base": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 13,
+              "missed": 20,
+              "falseAlerts": 64,
+              "brier": 0.21229879464876236
+            },
+            "local": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 16,
+              "missed": 17,
+              "falseAlerts": 61,
+              "brier": 0.172729512383039
+            },
+            "shared": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 15,
+              "missed": 18,
+              "falseAlerts": 62,
+              "brier": 0.2073625862829039
+            },
+            "baseSite": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 13,
+              "missed": 20,
+              "falseAlerts": 64,
+              "brier": 0.21070761361052479
+            },
+            "localSite": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 16,
+              "missed": 17,
+              "falseAlerts": 61,
+              "brier": 0.1728680435738982
+            },
+            "personal": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 15,
+              "missed": 18,
+              "falseAlerts": 62,
+              "brier": 0.2056695570626269
+            }
+          }
+        },
+        {
+          "member": "FL",
+          "returning": 303,
+          "metrics": {
+            "base": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 41,
+              "missed": 86,
+              "falseAlerts": 121,
+              "brier": 0.2417053557211573
+            },
+            "local": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 50,
+              "missed": 77,
+              "falseAlerts": 112,
+              "brier": 0.21295981405927142
+            },
+            "shared": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 49,
+              "missed": 78,
+              "falseAlerts": 113,
+              "brier": 0.20438159386924704
+            },
+            "baseSite": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 44,
+              "missed": 83,
+              "falseAlerts": 118,
+              "brier": 0.23029875849804543
+            },
+            "localSite": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 50,
+              "missed": 77,
+              "falseAlerts": 112,
+              "brier": 0.2108712433206897
+            },
+            "personal": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 52,
+              "missed": 75,
+              "falseAlerts": 110,
+              "brier": 0.20113802402822933
+            }
+          }
+        },
+        {
+          "member": "IN",
+          "returning": 172,
+          "metrics": {
+            "base": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 107,
+              "missed": 174,
+              "falseAlerts": 69,
+              "brier": 0.2806544230147076
+            },
+            "local": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 102,
+              "missed": 179,
+              "falseAlerts": 74,
+              "brier": 0.2928223343275289
+            },
+            "shared": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 100,
+              "missed": 181,
+              "falseAlerts": 76,
+              "brier": 0.2844211862543812
+            },
+            "baseSite": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 109,
+              "missed": 172,
+              "falseAlerts": 67,
+              "brier": 0.2709796726705678
+            },
+            "localSite": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 103,
+              "missed": 178,
+              "falseAlerts": 73,
+              "brier": 0.2929119874273956
+            },
+            "personal": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 102,
+              "missed": 179,
+              "falseAlerts": 74,
+              "brier": 0.2770120916415403
+            }
+          }
+        },
+        {
+          "member": "MN",
+          "returning": 89,
+          "metrics": {
+            "base": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 48,
+              "missed": 77,
+              "falseAlerts": 37,
+              "brier": 0.2509253479791393
+            },
+            "local": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 47,
+              "missed": 78,
+              "falseAlerts": 38,
+              "brier": 0.24921820081852214
+            },
+            "shared": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 48,
+              "missed": 77,
+              "falseAlerts": 37,
+              "brier": 0.2421288715295913
+            },
+            "baseSite": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 47,
+              "missed": 78,
+              "falseAlerts": 38,
+              "brier": 0.24953486201059388
+            },
+            "localSite": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 47,
+              "missed": 78,
+              "falseAlerts": 38,
+              "brier": 0.24754233180889415
+            },
+            "personal": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 49,
+              "missed": 76,
+              "falseAlerts": 36,
+              "brier": 0.24042528735320046
+            }
+          }
+        }
+      ]
+    },
+    {
+      "limit": 50,
+      "training": 200,
+      "totals": {
+        "base": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 209,
+          "missed": 357,
+          "falseAlerts": 291,
+          "brier": 0.2523936303897614
+        },
+        "local": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 211,
+          "missed": 355,
+          "falseAlerts": 289,
+          "brier": 0.2308296036213149
+        },
+        "shared": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 204,
+          "missed": 362,
+          "falseAlerts": 296,
+          "brier": 0.23640508848653774
+        },
+        "baseSite": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 225,
+          "missed": 341,
+          "falseAlerts": 275,
+          "brier": 0.24068858023810835
+        },
+        "localSite": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 219,
+          "missed": 347,
+          "falseAlerts": 281,
+          "brier": 0.22743738867145338
+        },
+        "personal": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 221,
+          "missed": 345,
+          "falseAlerts": 279,
+          "brier": 0.22807235103547288
+        }
+      },
+      "teams": [
+        {
+          "member": "AZ",
+          "returning": 86,
+          "metrics": {
+            "base": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 13,
+              "missed": 20,
+              "falseAlerts": 64,
+              "brier": 0.21229879464876236
+            },
+            "local": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 16,
+              "missed": 17,
+              "falseAlerts": 61,
+              "brier": 0.14342986639912314
+            },
+            "shared": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 13,
+              "missed": 20,
+              "falseAlerts": 64,
+              "brier": 0.19786768721664172
+            },
+            "baseSite": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 13,
+              "missed": 20,
+              "falseAlerts": 64,
+              "brier": 0.20916093866502183
+            },
+            "localSite": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 16,
+              "missed": 17,
+              "falseAlerts": 61,
+              "brier": 0.1436245209951531
+            },
+            "personal": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 11,
+              "missed": 22,
+              "falseAlerts": 66,
+              "brier": 0.19468185962152393
+            }
+          }
+        },
+        {
+          "member": "FL",
+          "returning": 414,
+          "metrics": {
+            "base": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 41,
+              "missed": 86,
+              "falseAlerts": 121,
+              "brier": 0.2417053557211573
+            },
+            "local": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 48,
+              "missed": 79,
+              "falseAlerts": 114,
+              "brier": 0.20870769958475643
+            },
+            "shared": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 41,
+              "missed": 86,
+              "falseAlerts": 121,
+              "brier": 0.2077550694609637
+            },
+            "baseSite": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 50,
+              "missed": 77,
+              "falseAlerts": 112,
+              "brier": 0.22231482387710172
+            },
+            "localSite": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 49,
+              "missed": 78,
+              "falseAlerts": 113,
+              "brier": 0.20036837146253417
+            },
+            "personal": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 51,
+              "missed": 76,
+              "falseAlerts": 111,
+              "brier": 0.1968113708968152
+            }
+          }
+        },
+        {
+          "member": "IN",
+          "returning": 183,
+          "metrics": {
+            "base": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 107,
+              "missed": 174,
+              "falseAlerts": 69,
+              "brier": 0.2806544230147076
+            },
+            "local": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 100,
+              "missed": 181,
+              "falseAlerts": 76,
+              "brier": 0.28149618528774506
+            },
+            "shared": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 101,
+              "missed": 180,
+              "falseAlerts": 75,
+              "brier": 0.2779309900915566
+            },
+            "baseSite": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 111,
+              "missed": 170,
+              "falseAlerts": 65,
+              "brier": 0.2683570354980013
+            },
+            "localSite": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 103,
+              "missed": 178,
+              "falseAlerts": 73,
+              "brier": 0.2815001945584371
+            },
+            "personal": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 107,
+              "missed": 174,
+              "falseAlerts": 69,
+              "brier": 0.2675598681875438
+            }
+          }
+        },
+        {
+          "member": "MN",
+          "returning": 194,
+          "metrics": {
+            "base": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 48,
+              "missed": 77,
+              "falseAlerts": 37,
+              "brier": 0.2509253479791393
+            },
+            "local": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 47,
+              "missed": 78,
+              "falseAlerts": 38,
+              "brier": 0.24802784251817603
+            },
+            "shared": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 49,
+              "missed": 76,
+              "falseAlerts": 36,
+              "brier": 0.24035056971748045
+            },
+            "baseSite": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 51,
+              "missed": 74,
+              "falseAlerts": 34,
+              "brier": 0.2472964839915041
+            },
+            "localSite": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 51,
+              "missed": 74,
+              "falseAlerts": 34,
+              "brier": 0.2437740476557445
+            },
+            "personal": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 52,
+              "missed": 73,
+              "falseAlerts": 33,
+              "brier": 0.2365220481754062
+            }
+          }
+        }
+      ]
+    },
+    {
+      "limit": 100,
+      "training": 400,
+      "totals": {
+        "base": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 209,
+          "missed": 357,
+          "falseAlerts": 291,
+          "brier": 0.2523936303897614
+        },
+        "local": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 212,
+          "missed": 354,
+          "falseAlerts": 288,
+          "brier": 0.22930120701656126
+        },
+        "shared": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 210,
+          "missed": 356,
+          "falseAlerts": 290,
+          "brier": 0.23520630870514644
+        },
+        "baseSite": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 228,
+          "missed": 338,
+          "falseAlerts": 272,
+          "brier": 0.23533318818814986
+        },
+        "localSite": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 230,
+          "missed": 336,
+          "falseAlerts": 270,
+          "brier": 0.2206019464144409
+        },
+        "personal": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 232,
+          "missed": 334,
+          "falseAlerts": 268,
+          "brier": 0.22060258885928508
+        }
+      },
+      "teams": [
+        {
+          "member": "AZ",
+          "returning": 93,
+          "metrics": {
+            "base": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 13,
+              "missed": 20,
+              "falseAlerts": 64,
+              "brier": 0.21229879464876236
+            },
+            "local": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 16,
+              "missed": 17,
+              "falseAlerts": 61,
+              "brier": 0.14413411389689945
+            },
+            "shared": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 14,
+              "missed": 19,
+              "falseAlerts": 63,
+              "brier": 0.18932314161168387
+            },
+            "baseSite": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 12,
+              "missed": 21,
+              "falseAlerts": 65,
+              "brier": 0.20717395592162127
+            },
+            "localSite": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 15,
+              "missed": 18,
+              "falseAlerts": 62,
+              "brier": 0.14366300836449253
+            },
+            "personal": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 12,
+              "missed": 21,
+              "falseAlerts": 65,
+              "brier": 0.18532931252234577
+            }
+          }
+        },
+        {
+          "member": "FL",
+          "returning": 424,
+          "metrics": {
+            "base": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 41,
+              "missed": 86,
+              "falseAlerts": 121,
+              "brier": 0.2417053557211573
+            },
+            "local": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 45,
+              "missed": 82,
+              "falseAlerts": 117,
+              "brier": 0.20537142075819179
+            },
+            "shared": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 40,
+              "missed": 87,
+              "falseAlerts": 122,
+              "brier": 0.2079512365812566
+            },
+            "baseSite": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 52,
+              "missed": 75,
+              "falseAlerts": 110,
+              "brier": 0.21604343126779843
+            },
+            "localSite": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 52,
+              "missed": 75,
+              "falseAlerts": 110,
+              "brier": 0.19131963781938544
+            },
+            "personal": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 55,
+              "missed": 72,
+              "falseAlerts": 107,
+              "brier": 0.1921662888156091
+            }
+          }
+        },
+        {
+          "member": "IN",
+          "returning": 183,
+          "metrics": {
+            "base": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 107,
+              "missed": 174,
+              "falseAlerts": 69,
+              "brier": 0.2806544230147076
+            },
+            "local": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 104,
+              "missed": 177,
+              "falseAlerts": 72,
+              "brier": 0.281473176245949
+            },
+            "shared": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 106,
+              "missed": 175,
+              "falseAlerts": 70,
+              "brier": 0.27717745630219326
+            },
+            "baseSite": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 110,
+              "missed": 171,
+              "falseAlerts": 66,
+              "brier": 0.2650691653868592
+            },
+            "localSite": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 108,
+              "missed": 173,
+              "falseAlerts": 68,
+              "brier": 0.2771862595585245
+            },
+            "personal": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 111,
+              "missed": 170,
+              "falseAlerts": 65,
+              "brier": 0.2589038809795898
+            }
+          }
+        },
+        {
+          "member": "MN",
+          "returning": 194,
+          "metrics": {
+            "base": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 48,
+              "missed": 77,
+              "falseAlerts": 37,
+              "brier": 0.2509253479791393
+            },
+            "local": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 47,
+              "missed": 78,
+              "falseAlerts": 38,
+              "brier": 0.24479508486593535
+            },
+            "shared": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 50,
+              "missed": 75,
+              "falseAlerts": 35,
+              "brier": 0.24227780723797143
+            },
+            "baseSite": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 54,
+              "missed": 71,
+              "falseAlerts": 31,
+              "brier": 0.2363316853543999
+            },
+            "localSite": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 55,
+              "missed": 70,
+              "falseAlerts": 30,
+              "brier": 0.22966366998837756
+            },
+            "personal": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 54,
+              "missed": 71,
+              "falseAlerts": 31,
+              "brier": 0.22783423304852488
+            }
+          }
+        }
+      ]
+    },
+    {
+      "limit": null,
+      "training": 6338,
+      "totals": {
+        "base": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 209,
+          "missed": 357,
+          "falseAlerts": 291,
+          "brier": 0.2523936303897614
+        },
+        "local": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 209,
+          "missed": 357,
+          "falseAlerts": 291,
+          "brier": 0.2337544574506471
+        },
+        "shared": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 208,
+          "missed": 358,
+          "falseAlerts": 292,
+          "brier": 0.23819326814748273
+        },
+        "baseSite": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 259,
+          "missed": 307,
+          "falseAlerts": 241,
+          "brier": 0.21287043823519364
+        },
+        "localSite": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 258,
+          "missed": 308,
+          "falseAlerts": 242,
+          "brier": 0.21077959227595097
+        },
+        "personal": {
+          "n": 1503,
+          "slots": 500,
+          "high": 566,
+          "caught": 254,
+          "missed": 312,
+          "falseAlerts": 246,
+          "brier": 0.20847787846617422
+        }
+      },
+      "teams": [
+        {
+          "member": "AZ",
+          "returning": 93,
+          "metrics": {
+            "base": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 13,
+              "missed": 20,
+              "falseAlerts": 64,
+              "brier": 0.21229879464876236
+            },
+            "local": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 16,
+              "missed": 17,
+              "falseAlerts": 61,
+              "brier": 0.14426625354797284
+            },
+            "shared": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 13,
+              "missed": 20,
+              "falseAlerts": 64,
+              "brier": 0.19971417790141227
+            },
+            "baseSite": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 12,
+              "missed": 21,
+              "falseAlerts": 65,
+              "brier": 0.20722696178929192
+            },
+            "localSite": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 15,
+              "missed": 18,
+              "falseAlerts": 62,
+              "brier": 0.14381966588684644
+            },
+            "personal": {
+              "n": 233,
+              "slots": 77,
+              "high": 33,
+              "caught": 12,
+              "missed": 21,
+              "falseAlerts": 65,
+              "brier": 0.19460087170749762
+            }
+          }
+        },
+        {
+          "member": "FL",
+          "returning": 424,
+          "metrics": {
+            "base": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 41,
+              "missed": 86,
+              "falseAlerts": 121,
+              "brier": 0.2417053557211573
+            },
+            "local": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 43,
+              "missed": 84,
+              "falseAlerts": 119,
+              "brier": 0.20182033494029822
+            },
+            "shared": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 43,
+              "missed": 84,
+              "falseAlerts": 119,
+              "brier": 0.21040325002429575
+            },
+            "baseSite": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 72,
+              "missed": 55,
+              "falseAlerts": 90,
+              "brier": 0.1658547030747055
+            },
+            "localSite": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 74,
+              "missed": 53,
+              "falseAlerts": 88,
+              "brier": 0.15888739413869893
+            },
+            "personal": {
+              "n": 487,
+              "slots": 162,
+              "high": 127,
+              "caught": 73,
+              "missed": 54,
+              "falseAlerts": 89,
+              "brier": 0.1611284292496363
+            }
+          }
+        },
+        {
+          "member": "IN",
+          "returning": 183,
+          "metrics": {
+            "base": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 107,
+              "missed": 174,
+              "falseAlerts": 69,
+              "brier": 0.2806544230147076
+            },
+            "local": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 103,
+              "missed": 178,
+              "falseAlerts": 73,
+              "brier": 0.2950461605725224
+            },
+            "shared": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 103,
+              "missed": 178,
+              "falseAlerts": 73,
+              "brier": 0.2787820360351641
+            },
+            "baseSite": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 114,
+              "missed": 167,
+              "falseAlerts": 62,
+              "brier": 0.2581716926307769
+            },
+            "localSite": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 104,
+              "missed": 177,
+              "falseAlerts": 72,
+              "brier": 0.28943034912877974
+            },
+            "personal": {
+              "n": 528,
+              "slots": 176,
+              "high": 281,
+              "caught": 108,
+              "missed": 173,
+              "falseAlerts": 68,
+              "brier": 0.25821472958510694
+            }
+          }
+        },
+        {
+          "member": "MN",
+          "returning": 234,
+          "metrics": {
+            "base": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 48,
+              "missed": 77,
+              "falseAlerts": 37,
+              "brier": 0.2509253479791393
+            },
+            "local": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 47,
+              "missed": 78,
+              "falseAlerts": 38,
+              "brier": 0.2496001434252073
+            },
+            "shared": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 49,
+              "missed": 76,
+              "falseAlerts": 36,
+              "brier": 0.24238345406368167
+            },
+            "baseSite": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 61,
+              "missed": 64,
+              "falseAlerts": 24,
+              "brier": 0.21401761750650694
+            },
+            "localSite": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 65,
+              "missed": 60,
+              "falseAlerts": 20,
+              "brier": 0.20821317550422364
+            },
+            "personal": {
+              "n": 255,
+              "slots": 85,
+              "high": 125,
+              "caught": 61,
+              "missed": 64,
+              "falseAlerts": 24,
+              "brier": 0.20860127827962183
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

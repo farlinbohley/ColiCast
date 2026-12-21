@@ -1,0 +1,74 @@
+{
+  "seed": 261221,
+  "repetitions": 5000,
+  "results": [
+    {
+      "profile": "v81",
+      "watersheds": 87,
+      "differences": [
+        {
+          "a": "shared",
+          "b": "base",
+          "per100": -0.2,
+          "lower": -2.794550898203593,
+          "upper": 2.9940464692734343
+        },
+        {
+          "a": "shared",
+          "b": "local",
+          "per100": -0.2,
+          "lower": -2.559181304260044,
+          "upper": 1.616210650191232
+        },
+        {
+          "a": "personal",
+          "b": "baseSite",
+          "per100": -1,
+          "lower": -2.611940298507463,
+          "upper": 1.5656564548541927
+        },
+        {
+          "a": "personal",
+          "b": "localSite",
+          "per100": -0.8,
+          "lower": -3.071164919533442,
+          "upper": 2.046190880635185
+        }
+      ]
+    },
+    {
+      "profile": "regional",
+      "watersheds": 87,
+      "differences": [
+        {
+          "a": "shared",
+          "b": "base",
+          "per100": 12.302936139336632,
+          "lower": 6.470685137530817,
+          "upper": 16.143382322396448
+        },
+        {
+          "a": "shared",
+          "b": "local",
+          "per100": 4,
+          "lower": -1.3399832589285712,
+          "upper": 9.866781115879826
+        },
+        {
+          "a": "personal",
+          "b": "baseSite",
+          "per100": 4.0602070393374765,
+          "lower": 0.1341695812133836,
+          "upper": 10.201731149343072
+        },
+        {
+          "a": "personal",
+          "b": "localSite",
+          "per100": -1,
+          "lower": -6.418918918918919,
+          "upper": 4.93841032043279
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ColiCast V9 · Federated learning</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="wave" viewBox="0 0 40 32"><path d="m3 10 10-5 14 7 10-5" stroke="currentColor"/><path d="m3 22 10-5 14 7 10-5" stroke="currentColor"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.55-.84l12.2 8a1 1 0 0 1 0 1.68l-12.2 8A1 1 0 0 1 6 20Z"/></symbol>
+  <symbol id="step" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7z M19 5v14"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 1.6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3.4 8.4-8 11-4.6-2.6-8-6-8-11V5Z"/><path d="m8.5 11 2.5 2.5L16 9"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header>
+ <div class="wrap mast">
+  <a class="brand" href="#simulation" aria-label="ColiCast V9 home"><svg><use href="#wave"/></svg>ColiCast <span>V9</span></a>
+  <nav aria-label="Workspace"><a href="#simulation">Simulation</a><a href="#participant">Participant</a><a href="#coordinator">Coordinator</a><a href="#guide">Guide</a></nav>
+  <div class="offline"><svg><use href="#shield"/></svg>Offline</div>
+ </div>
+</header>
+<main class="wrap">
+<noscript>This offline tool needs JavaScript enabled.</noscript>
+<div id="fatal" hidden class="notice error" role="alert"></div>
+<section id="simulation" class="page">
+ <div class="lead">
+  <div><h1>Federated learning</h1>
+   <p>Train one shared model across four simulated teams using archived water quality records.</p></div>
+  <button class="link" id="getDemoModel"><svg><use href="#down"/></svg>Save model</button>
+ </div>
+ <div class="runGrid">
+  <article class="network" aria-label="Four simulated teams and coordinator">
+   <div class="netHead"><h2>Training network</h2><span class="live" id="networkStatus">Ready</span></div>
+   <svg id="map" viewBox="0 0 680 288" role="img" aria-label="Training visits by team. Arizona 101, Florida 2,869, Indiana 777 and Minnesota 2,591. All four send updates to the coordinator.">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#39ccac" stop-opacity=".18"/><stop offset="1" stop-color="#39ccac" stop-opacity="0"/></radialGradient>
+      <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".85" fill="#96d8d9" opacity=".16"/></pattern>
+    </defs>
+    <rect x="-200" y="-150" width="1100" height="610" fill="url(#dots)"/>
+    <g id="contours"></g>
+    <g id="links"></g>
+    <circle cx="340" cy="144" r="135" fill="url(#glow)"/>
+    <g transform="translate(340,144)" class="hub">
+      <circle r="81" stroke="#65dac5" stroke-opacity=".24" fill="none" stroke-dasharray="2 6"/>
+      <circle r="70" stroke="#5bc5b8" stroke-opacity=".35" fill="#0c3540"/>
+      <circle r="62" stroke="#89efcf" stroke-opacity=".8" stroke-width="1.5" fill="#105050"/>
+      <svg x="-17" y="-29" width="34" height="26" color="#92f4d6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><use href="#wave"/></svg>
+      <text y="20" text-anchor="middle" fill="white" font-size="15" font-weight="640">Coordinator</text>
+    </g>
+    <g id="stations"></g>
+   </svg>
+   <div class="netFoot"><span><i></i>Model updates</span><span>4 teams <b>·</b> US archive</span></div>
+  </article>
+  <article class="card control">
+   <div class="row"><h2>Training run</h2><button id="resetDemo" class="link subtle"><svg><use href="#reset"/></svg>Reset</button></div>
+   <label for="profile">Model</label>
+   <select id="profile"><option value="v81">V8.1 + shared correction</option><option value="regional">Regional · date and sensors</option></select>
+   <div class="runStats">
+     <div>Training visits<strong id="trainingCount">6,338</strong></div>
+     <div>Test visits<strong id="testCount">1,503</strong></div>
+   </div>
+   <div class="row roundTitle"><strong id="roundText" aria-live="polite">Round 0 of 8</strong><span id="percent">0%</span></div>
+   <div class="progress" id="progress" role="progressbar" aria-label="Completed rounds" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"></div>
+   <div class="buttons runButtons">
+    <button id="runAll" class="primary"><svg><use href="#play"/></svg><span>Run 8 rounds</span></button>
+    <button id="runOne" class="secondary"><svg><use href="#step"/></svg>Step</button>
+   </div>
+  </article>
+ </div>
+ <div class="notice error" hidden id="demoError" role="alert"></div>
+ <article class="card result" id="testPanel" hidden>
+  <div class="row"><h2>Results on later visits</h2><button class="link" id="saveReport"><svg><use href="#down"/></svg>Save report</button></div>
+  <div id="demoReport"></div>
+  <details id="transferPanel">
+   <summary>Check 214 stations with no local training history</summary>
+   <p>This separate public archive has no stations from the four-team run or the original V8.1 core training file. All eligible MPN reports are later visits. No updates come from this archive.</p>
+   <div id="transferResult"></div>
+   <button id="validationCSV" class="link"><svg><use href="#down"/></svg>Save evaluation CSV</button>
+  </details>
+ </article>
+ <div class="belowGrid">
+  <article class="card chart">
+   <div class="row"><h2>Training loss</h2><span id="loss" class="mono"></span></div>
+   <svg id="plot" viewBox="0 0 540 166" role="img" aria-label="Average training log loss by round"></svg>
+   <p class="small" id="lossNote">Lower is better on training records. Only the later test compares performance.</p>
+  </article>
+  <article class="card dataset">
+   <div class="row"><h2>Team records</h2><span class="caption">2013–2026</span></div>
+   <div class="scroll"><table><thead><tr><th>Team</th><th>Train</th><th>Test</th><th>CSV</th></tr></thead><tbody id="teams"></tbody></table></div>
+   <p class="small">Test starts Jan 1, 2025. Counts exclude 209 out-of-range visits.</p>
+  </article>
+ </div>
+ <article class="card budgets">
+   <div class="row"><h2>What if teams have fewer lab reports?</h2><button id="saveBudgets" class="link" hidden><svg><use href="#down"/></svg>Save comparison</button></div>
+   <p>Repeat training with each team's latest 20, 50 or 100 earlier reports. Compare with the full archive using the same 500 follow-ups.</p>
+   <button id="budgetRun" class="secondary">Compare label counts <svg><use href="#arrow"/></svg></button>
+   <div id="budgetResult" role="status"></div>
+ </article>
+ <p class="small nudge">Ready to use your own records? <a href="#coordinator">Create a study</a> or <a href="#participant">join as a participant</a>.</p>
+</section>
+<section id="participant" class="page" hidden>
+ <div class="lead"><div><h1>Participant</h1><p>Train on your own computer. Send only your update file to the coordinator.</p></div>
+ <button class="link" id="clearTeam"><svg><use href="#reset"/></svg>Clear workspace</button></div>
+ <div class="workspace">
+  <article class="card inputs">
+   <h2>Local records</h2>
+   <label for="teamParent">Model from coordinator · JSON</label>
+   <input type="file" id="teamParent" accept=".json,application/json">
+   <div id="teamInfo" hidden class="summary"></div>
+   <label for="teamID" id="teamLabel">Your team code</label><select id="teamID" disabled><option value="">Load a model first</option></select>
+   <div class="row"><label for="visits">Private visits · CSV</label><button class="link" id="template"><svg><use href="#down"/></svg>Template</button></div>
+   <input type="file" id="visits" accept=".csv,text/csv">
+   <p class="small" id="templateHelp">Use confirmed lab reports. Leave both result fields blank for a pending report.</p>
+   <details id="pairing"><summary>Pair V8.1 device logs with a visit register</summary>
+    <p>Use one device and reset history. The register must confirm each tag, date and exact local time. Only complete three-sensor pairs with independent reports are included.</p>
+    <label for="register">V8.1 Pilot register · CSV</label>
+    <input type="file" id="register" accept=".csv,text/csv">
+    <label for="backups">Original USB backups · select together</label>
+    <input type="file" id="backups" multiple accept=".csv,text/csv">
+    <button class="secondary" id="makePairs">Match visits</button>
+    <p id="pairInfo" role="status" class="small"></p>
+    <div class="buttons" id="pairDownloads" hidden><button class="link" id="pairDownload">Save pairs</button><button class="link" id="issueDownload">Save issues</button></div>
+   </details>
+   <button class="primary wide" id="checkVisits">Review visits <svg><use href="#arrow"/></svg></button>
+   <p class="notice error" hidden id="teamError" role="alert"></p>
+  </article>
+  <div class="stack">
+   <article class="card">
+    <h2>Local update</h2>
+    <div id="teamEmpty" class="empty"><svg><use href="#shield"/></svg><h3>Your CSV stays here</h3>
+     <p>Choose the current model and review your visits. The coordinator gets your team code, training count, round, model reference and coefficient changes.</p>
+     <p>This page keeps its working copy in this tab until you clear it or reload. Keep a separate copy on your device.</p>
+    </div>
+    <div id="reviewed" hidden>
+     <div id="coverage"></div>
+     <p id="canTrain" role="status"></p>
+     <div id="approval">
+      <label class="consent"><input type="checkbox" id="confirmed"><span>These are independent reports from the agreed method. I can share a model update with this study.</span></label>
+      <button id="makeUpdate" class="primary wide" disabled>Create local update</button>
+     </div>
+     <div id="updateReady" class="summary" hidden>
+      <h3>Update ready</h3><p id="updateStatus"></p>
+      <details><summary>Inspect exactly what leaves</summary><pre id="preview"></pre></details>
+      <button id="saveUpdate" class="primary"><svg><use href="#down"/></svg>Save update</button>
+     </div>
+     <p class="small">Updates can reveal information. Only exchange files with trusted participants. No automatic upload occurs.</p>
+    </div>
+   </article>
+   <article class="card" id="localEvaluation" hidden>
+    <h2>Local evaluation</h2>
+    <p id="evalNote"></p>
+    <button class="secondary" id="evaluate">Compare on later visits</button>
+    <div id="evalResults" hidden>
+      <div id="privateReport"></div>
+      <div class="buttons"><button class="link" id="savePrivateReport">Save local report</button><button class="link" id="saveScores">Save private scores</button></div>
+      <p class="small">Keep both files local. Scores include site codes and later dates, even for pending reports. Use only for retrospective study.</p>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+<section id="coordinator" class="page" hidden>
+ <div class="lead"><div><h1>Coordinator</h1><p>Set the study rules once. Combine one update per team at each round.</p></div><button id="clearHub" class="link"><svg><use href="#reset"/></svg>New study</button></div>
+ <div class="workspace">
+  <article class="card inputs" id="studySetup">
+   <h2>Study setup</h2>
+   <label for="resume">Resume from a model · JSON</label>
+   <input type="file" id="resume" accept=".json,application/json">
+   <div class="divider">or create a study</div>
+   <label for="studyName">Study code</label><input type="text" id="studyName" value="RiverPilot" maxlength="32" autocomplete="off">
+   <label for="members">Team codes · comma separated</label><input type="text" id="members" value="North, South" autocomplete="off" spellcheck="false">
+   <p class="small">Use 2–50 aliases without spaces. Everyone sees this list.</p>
+   <label for="studyProfile">Model</label>
+   <select id="studyProfile"><option value="v81">V8.1 + shared correction</option><option value="regional">Regional · date and sensors</option></select>
+   <p class="small" id="profileTip"></p>
+   <label for="unit">Reporting unit</label>
+   <select id="unit"><option value="MPN/100ML">MPN per 100 mL</option><option value="CFU/100ML">CFU per 100 mL</option></select>
+   <div class="two"><div><label for="date">First test date</label><input type="date" id="date" value="2025-01-01"></div>
+   <div><label for="rounds">Rounds</label><input type="number" id="rounds" value="8" min="1" max="50" step="1"></div></div>
+   <p class="small">The example split is for the US archive. For your study, choose a date after the earlier training visits. Reserve later visits for evaluation.</p>
+   <button class="primary wide" id="startStudy">Create initial model <svg><use href="#arrow"/></svg></button>
+   <p id="setupError" role="alert" class="notice error" hidden></p>
+  </article>
+  <article class="card" id="activeStudy" hidden>
+    <div class="row"><h2 id="activeName"></h2><span class="caption" id="roundBadge"></span></div>
+    <div id="hubInfo" class="summary"></div>
+    <button class="primary wide" id="saveHub"><svg><use href="#down"/></svg>Save current model</button>
+    <p id="hubTip"></p>
+    <h3>Participating teams</h3><div id="roster"></div>
+    <p class="small">Save each version before closing this tab. An earlier model can start a fresh branch.</p>
+  </article>
+  <div class="stack">
+   <article class="card" id="hubEmpty">
+    <h2>How a round works</h2>
+    <ol class="steps"><li><h3>Share one starting point</h3><p>Send every team the same model JSON. Agree on a consistent reporting method, location codes and training window.</p></li>
+    <li><h3>Collect the updates</h3><p>Each participant trains privately and returns one small JSON file. Verify each sender and check their team code.</p></li>
+    <li><h3>Combine and repeat</h3><p>Review the counts, merge the updates and share the new model. After the last round, teams evaluate on later records.</p></li></ol>
+    <a href="#guide">Read the study guide →</a>
+   </article>
+   <article class="card" id="aggregation" hidden>
+    <h2 id="batchTitle">Review updates</h2>
+    <p>Select all team updates together. Confirm the senders independently. The study requires the entire roster.</p>
+    <input type="file" id="updates" aria-label="Team updates" accept=".json,application/json" multiple>
+    <div class="scroll" id="batchBox" hidden><table><thead><tr><th>Team</th><th>Visits</th><th>Weight</th><th>Change</th></tr></thead><tbody id="batch"></tbody></table></div>
+    <p class="small">Each team's weight is capped at 1,000 visits. Change is the length of its coefficient update.</p>
+    <button id="merge" class="primary wide" disabled>Combine updates</button>
+    <p role="alert" class="notice error" id="hubError" hidden></p>
+   </article>
+   <article class="card" id="complete" hidden><h2>Training complete</h2><p>Save and distribute the final model. Teams can load it in Participant with their own CSV to compare performance on later visits. No device settings have changed.</p></article>
+   <div class="notice" role="status" id="receipt" hidden></div>
+  </div>
+ </div>
+</section>
+<section id="guide" class="page" hidden>
+ <div class="lead"><div><h1>Study guide</h1><p>ColiCast V9 is an offline research companion to V8.1.</p></div></div>
+ <div class="workspace guide">
+  <div class="stack">
+   <article class="card">
+    <h2>Try a complete round</h2>
+    <ol class="steps">
+     <li><h3>Set up two teams</h3><p>Under <a href="#simulation">Simulation</a>, save Arizona and Minnesota CSVs. In <a href="#coordinator">Coordinator</a>, enter AZ, MN as the team codes. Keep the V8.1 profile, MPN, January 1, 2025 and choose one round. Create and save the initial model.</p></li>
+     <li><h3>Train each team separately</h3><p>Under <a href="#participant">Participant</a>, load the model, choose AZ and select the Arizona CSV. Review and save an update. Repeat for MN with the same initial model and the Minnesota CSV.</p></li>
+     <li><h3>Merge and check</h3><p>Back in Coordinator, select both updates together. Combine and save. Open that final model with either team's CSV in Participant to compare later visits.</p></li>
+    </ol>
+    <p>This example uses public historical data. No monitoring organization participated. The project ZIP also contains command-line tools to coordinate rounds automatically.</p>
+   </article>
+   <article class="card"><h2>Joining without lab results</h2>
+    <p>You can keep local logs or load a final model and review later records with pending lab reports. Leave both lab fields empty while waiting. A prediction is never a training label.</p>
+    <p>Only teams with enough earlier reports belong on the training roster. Anyone with a final model and later independent results can evaluate it without sending an update.</p>
+   </article>
+   <article class="card"><h2>Which model fits?</h2>
+    <h3>V8.1 + shared correction</h3><p>For U.S. stream research with actual local clock times. A small logistic model learns an adjustment to the frozen V8.1 three-sensor score without rain, coordinates or station profiles. The original trees remain unchanged.</p>
+    <h3>Regional</h3><p>For a separate local study with dates and all three readings. A logistic model starts at zero with season, temperature, pH and log conductivity. It fits without the U.S. model or a clock time. Keep the device in readings-only mode outside the U.S.</p>
+   </article>
+  </div>
+  <div class="stack">
+   <article class="card"><h2>Prepare a private CSV</h2>
+    <p>Use the V8.1 Pilot paired file for Regional. For V8.1 correction, add a final <code>local_time</code> column with verified HH:MM:SS values, or pair a Pilot register and device logs under Participant.</p>
+    <p>Use one visit per site and date. Include temperature in °C, pH and specific conductance in µS/cm at 25 °C. Use the same lab method throughout. A report strictly above 235 E. coli per 100 mL is labelled elevated. Use a verified numeric report for each known result.</p>
+    <p>Keep both lab fields blank while waiting. Replace that row when a report arrives. Freeze the earlier records before round one. Use new labels in a subsequent study. Never copy model scores into lab fields.</p>
+    <button class="link" id="guideTemplate"><svg><use href="#down"/></svg>Timed CSV template</button>
+   </article>
+   <article class="card"><h2>Interpret the results</h2>
+    <p>Each round uses four local gradient steps and a weighted average of bounded changes. Each team needs 20 eligible earlier labels to train. This software minimum cannot establish reliability.</p>
+    <p>The shared model uses all updates. The local comparison fits only one team's earlier visits. The site adjustment uses earlier reports from that particular station and stays on its team's computer. Unseen stations get no adjustment.</p>
+    <p>Compare methods on later dates with one follow-up for every three visits per team, rounding down. Tied scores share slots equally. This retrospective ranking cannot determine a live cutoff.</p>
+   </article>
+   <article class="card"><h2>Privacy and limits</h2>
+    <p>This page makes no network requests. Anyone with an update can see its team code, training count and parameter changes. Those changes can reveal information. V9 has no secure aggregation or differential privacy. Use aliases and trusted transfer channels.</p>
+    <p>File checksums catch accidental changes. Confirm the sender separately. Save your files before reloading. This page keeps no local database.</p>
+    <p class="small">Public archive from the U.S. Water Quality Portal. Training archive credits go to AZDEQ_SW, 21FLGW_WQX, INSTOR_WQX and MNPCA. The separate evaluation file draws on additional U.S. reporting programs. See the project notes for the selection and analysis limits.</p>
+   </article>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap"><strong>ColiCast V9</strong><span>Research only. Keep independent testing in place. Scores cannot establish water safety.</span></footer>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

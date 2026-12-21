@@ -1,0 +1,13 @@
+{
+  "name": "colicast",
+  "version": "9.0.0",
+  "description": "Offline federated learning for freshwater monitoring research",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "demo": "node colicast.cjs demo",
+    "build": "python3 build.py",
+    "browser": "node tests/browser.cjs"
+  }
+}

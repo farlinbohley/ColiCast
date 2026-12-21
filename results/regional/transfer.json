@@ -1,0 +1,58 @@
+{
+  "type": "local-evaluation",
+  "model": "2d09c3123a17e766a0eba71ee01631520ff1bcac3e27563cdbed9094a7ab8bd5",
+  "round": 8,
+  "profile": "regional",
+  "testFrom": "2025-01-01",
+  "unit": "MPN/100ML",
+  "counts": {
+    "rows": 1318,
+    "training": 0,
+    "later": 1283,
+    "pending": 0,
+    "outside": 35,
+    "outsideLater": 35,
+    "outsideElevated": 18
+  },
+  "returning": 0,
+  "metrics": {
+    "base": {
+      "n": 1283,
+      "slots": 427,
+      "high": 554,
+      "caught": 184.3787996882307,
+      "missed": 369.62120031176926,
+      "falseAlerts": 242.6212003117693,
+      "brier": 0.25
+    },
+    "local": null,
+    "shared": {
+      "n": 1283,
+      "slots": 427,
+      "high": 554,
+      "caught": 218,
+      "missed": 336,
+      "falseAlerts": 209,
+      "brier": 0.24106229973861495
+    },
+    "baseSite": {
+      "n": 1283,
+      "slots": 427,
+      "high": 554,
+      "caught": 184.3787996882307,
+      "missed": 369.62120031176926,
+      "falseAlerts": 242.6212003117693,
+      "brier": 0.25
+    },
+    "localSite": null,
+    "personal": {
+      "n": 1283,
+      "slots": 427,
+      "high": 554,
+      "caught": 218,
+      "missed": 336,
+      "falseAlerts": 209,
+      "brier": 0.24106229973861495
+    }
+  }
+}

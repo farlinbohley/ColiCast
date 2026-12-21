@@ -1,0 +1,18 @@
+# ColiCast V9 evaluation plan
+
+This is an exploratory replay of public data already examined for V8.1. It cannot establish prospective performance. The main run uses the four agency files in `examples/`, one participant per agency. All use MPN/100 mL. Use complete independent lab reports strictly above 235 as the positive class. Exclude invalid instrument ranges both before and after the V8.1 register rounding. Never impute a lab result or clock time.
+
+* Train on records before 2025-01-01. Evaluate on later observations, including sites with no history. These are time splits, with some returning sites. No held-out result contributes to centering, fitting, stopping or selecting a model.
+* Start from V8.1 full_dry. Use its score as a fixed logit offset plus a learned linear correction including season, readings and the offset. The station directory, location and rain play no part. The separate portable option starts from zero and omits the offset and its coefficient.
+* Use 8 rounds. Each participant takes 4 full batch logistic gradient steps of size 0.2 with L2 penalty 0.01 on non-intercept corrections. Limit the Euclidean norm of a round change to 0.5. The coordinator averages these changes with weight min(1000, eligible training visits). Compare against a local-only fit with the same step schedule. No hyperparameter search on the later set.
+* Primary comparison counts elevated visits reached with the same number of follow-ups as a fixed capacity exercise, V9 shared versus frozen V8.1. Allow floor(later eligible visits / 3) slots separately in each network, split boundary ties proportionally and sum catches across networks. Also show the Brier score over eligible visits. The raw V8.1 research scores have no established probability calibration. The comparison cannot set a live threshold.
+* Show the unshared fit and an exploratory personalized variant alongside the common model. Personalization estimates one regularized station intercept from earlier labels with a zero-centered quadratic penalty (strength 3), and uses zero for unseen stations. These effects never go to the coordinator.
+* Also replay the date-only profile. Report counts for every agency even if sharing does worse. The examples simulate four participants on one computer. They document neither participation by agencies nor hardware performance. No updates are installed on field devices.
+
+## Exploratory checks added after the full-history comparison
+
+Compare two controls with exactly the same station adjustment, applied to the baseline and to the local-only fit. To explore limited lab access, repeat the protocol with at most the last 20, 50 and 100 eligible earlier labels per participant. Order by date then site code and retain the tail. Omit all other earlier records from every fitted effect and baseline. Reuse the same later visits, slots and training settings. Keep all comparisons visible. These are sensitivity checks on previously seen public records, with different site mixes and historical periods. They cannot set a required number of lab reports.
+
+## Transfer check
+
+As a separate exploratory check, apply both final eight-round models without retraining to the MPN portion of the earlier independent-station comparison. Use all eligible later records in that subset as one validation-only participant. Verify there are no shared station IDs with the four archives or V8.1 core training. Keep the one-third quota across this participant. Compare against the same frozen full_dry baseline and give coverage. Earlier work on this project has examined these data. This does not constitute a prospective or independently administered validation.

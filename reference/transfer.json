@@ -1,0 +1,15 @@
+{
+  "inputs": {
+    "inputs.csv": "6935216515e457afe20080c4095c670a91c4b1d5c1188c1fb18e9f86be9ec3ea",
+    "outcomes.csv": "1a0ff6a4afa9785aa0953422d7baf01f10cf6f1ba075c583ee4481c66afcdc95"
+  },
+  "sha256": "54c986fcfd1858f6c3c8c58b2c9c42d8ddf13d68bbd4d45f7d2e13033a0b3ca9",
+  "source_visits": 2034,
+  "mpn": 1318,
+  "eligible": 1283,
+  "sites": 214,
+  "states": 8,
+  "agencies": 32,
+  "basins": 63,
+  "activity_matches": 52
+}

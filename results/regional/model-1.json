@@ -1,0 +1,31 @@
+{
+  "type": "model",
+  "version": "colicast/9.0",
+  "algorithm": "fedavg-4x0.2-l2.01-clip.5-cap1000-v1",
+  "name": "Archive",
+  "session": "ca09ca09ca09ca09ca09ca09ca09ca09",
+  "profile": "regional",
+  "reference": "regional-v1",
+  "unit": "MPN/100ML",
+  "testFrom": "2025-01-01",
+  "members": [
+    "AZ",
+    "FL",
+    "IN",
+    "MN"
+  ],
+  "rounds": 8,
+  "round": 1,
+  "parent": "f33d81b0cc96adc3b98051107c1ccc4490ebd16749012533078fd2f9c450aede",
+  "weights": [
+    -0.06486654264108443,
+    -0.0044577741991227975,
+    -0.010166857370182893,
+    0.0030905428783823074,
+    0.024809303051829903,
+    -0.01559933776349737,
+    0.01475552516415869,
+    0.031199458361983408
+  ],
+  "id": "b75710737dd16b62257642b8caecd0c8328af51f30bdb612d8247f04a47d171d"
+}
